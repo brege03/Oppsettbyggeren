@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppsettbyggeren v2 – prototype for Multicom (IS-219 gruppe 9)</title>
+<meta name="description" content="Studentprototype: Oppsettbyggeren – komplette PC-oppsett for Multicom. Varer og priser er testdata.">
+<!-- Studentprototype med testdata: holdes utenfor søkemotorer så den ikke forveksles med multicom.no -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="proto"><div class="wrap">
+  <div><b>Prototype v2</b> · Oppsettbyggeren for Multicom · IS-219 gruppe 9 · Endret etter brukertesten · Varer og priser er testdata</div>
+  <div style="display:flex;gap:14px"><button onclick="openNews()">Hva er nytt i v2?</button><button onclick="restart()">Start på nytt</button></div>
+</div></div>
+
+<div class="topbar"><div class="wrap">
+  <div class="switch"><span class="on">Privat</span><span>Bedrift</span></div>
+  <div class="trust">Bra <span class="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i class="half">★</i></span> <u>15 583 anmeldelser på</u> <span style="color:#00B67A">★</span> Trustpilot</div>
+</div></div>
+
+<header><div class="wrap">
+  <div class="hrow1">
+    <div class="logo" onclick="go('home')">
+      <svg viewBox="0 0 32 32"><path d="M4 22c6-14 18-16 24-12" stroke="#CCEE3F" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M7 26c5-8 13-10 19-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      multicom
+    </div>
+    <div class="usps">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Over 600.000 fornøyde kunder!</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Frakt fra 89,-</span>
+      <span><svg viewBox="0 0 24 16" style="stroke:none"><rect width="24" height="16" fill="#BA0C2F"/><rect x="7" width="4" height="16" fill="#fff"/><rect y="6" width="24" height="4" fill="#fff"/><rect x="8" width="2" height="16" fill="#00205B"/><rect y="7" width="24" height="2" fill="#00205B"/></svg>100% norsk nettbutikk</span>
+    </div>
+  </div>
+  <div class="hrow2">
+    <button class="prodbtn"><span class="ham"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M1 1h16M1 7h16M1 13h16" stroke="#111" stroke-width="2.2"/></svg></span>Produkter</button>
+    <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input placeholder="Søk blant 1 489 330 produkter"></div>
+    <div class="hlinks">
+      <button class="navcta" onclick="startQuiz()"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="8" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/><path d="M6 16h5M8.5 12v4"/></svg>Bygg komplett pakke</button>
+      <span class="txt">Kampanjer</span><span class="txt">Kundeservice</span>
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.5 19c1.6-3 4-4 6.5-4s4.9 1 6.5 4"/></svg><span class="txt">Logg inn</span></span>
+      <svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>
+      <button class="cartbtn" onclick="go('cart')"><svg viewBox="0 0 24 24"><path d="M2 3h3l2.5 12h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="n" id="cartN">0</span></button>
+    </div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="crumbs">Forsiden › <span id="hCrumb">Gaming</span> › <span>Komplette oppsett</span></div>
+  <div class="hero">
+    <div class="txt">
+      <div class="kicker">OPPSETTBYGGEREN · VI SETTER SAMMEN HELE OPPSETTET</div>
+      <h1 id="hTitle"></h1>
+      <p id="hLead"></p>
+      <div class="chips">
+        <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Svar på 4 spørsmål</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tre nivåer å velge mellom</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Pris per del og samlet</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Sendes samlet</span>
+      </div>
+      <div class="cta">
+        <button class="btn btn-lime" onclick="startQuiz()">Bygg komplett pakke →</button>
+        <button class="link" onclick="skipQuiz()">Jeg vet hva jeg vil ha, vis meg oppsettene</button>
+      </div>
+    </div>
+    <div class="art" id="hArt"></div>
+  </div>
+
+  <div class="usetabs" id="useTabs"></div>
+
+  <div style="margin-top:44px"><div class="sect-title">Populære oppsett akkurat nå</div></div>
+  <div class="row4" id="popRow"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="crumbs">Forsiden › <span id="qCrumb">Gaming</span> › <span>Oppsettbyggeren</span></div>
+  <div class="qbox" id="qBox"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results">
+  <div class="crumbs">Forsiden › <span class="rCrumb"></span> › Oppsettbyggeren › <span>Forslag</span></div>
+  <h1>Tre oppsett som passer til det du skal gjøre</h1>
+  <p style="color:var(--muted2);margin-top:6px" id="rLead"></p>
+  <div class="tiers" id="tiers"></div>
+  <div class="cmpwrap" id="cmpWrap"></div>
+  <p class="note">Alle oppsett er satt sammen og sjekket av teknisk avdeling. Det som står i oppsettet, passer sammen.</p>
+</section>
+
+<!-- SETUP -->
+<section class="view" id="v-setup">
+  <div class="crumbs">Forsiden › <span class="rCrumb"></span> › Oppsettbyggeren › <span>Ditt oppsett</span></div>
+  <div class="grid2">
+    <div>
+      <h1 id="sTitle"></h1>
+      <p style="color:var(--muted2);margin:6px 0 16px" id="sLead"></p>
+      <div class="compat" id="sCompat"></div>
+      <div class="panel" id="sItems"></div>
+      <div class="remember" id="sRem"></div>
+    </div>
+    <aside class="sum" id="sSum"></aside>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="view" id="v-cart">
+  <div class="crumbs">Forsiden › <span>Handlevogn</span></div>
+  <h1 style="margin-bottom:18px">Handlevogn</h1>
+  <div id="cartBody"></div>
+</section>
+
+<!-- DONE -->
+<section class="view" id="v-done">
+  <div class="crumbs">Forsiden › <span>Bestilling</span></div>
+  <div class="done" id="doneBody"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>Prototype laget av IS-219 gruppe 9 for en pitch til Multicom. Produktnavn og priser er testdata og ikke ekte tilbud.</span>
+  <span>Kassen er ikke med i prototypen.</span>
+</div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
